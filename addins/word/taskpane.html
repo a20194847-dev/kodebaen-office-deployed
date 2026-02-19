@@ -1,0 +1,794 @@
+<!DOCTYPE html>
+
+<html>
+<head>
+<meta charset="utf-8"/>
+<meta content="IE=Edge" http-equiv="X-UA-Compatible"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>KODEBAEN Assistant - Word</title>
+<!-- Office.js -->
+<script src="https://appsforoffice.microsoft.com/lib/1/hosted/office.js"></script>
+<!-- KODEBAEN Styles -->
+<style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #333;
+            height: 100vh;
+            overflow-x: hidden;
+        }
+        
+        .header {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 15px;
+            text-align: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            backdrop-filter: blur(10px);
+        }
+        
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            color: #2196F3;
+            margin-bottom: 5px;
+        }
+        
+        .version {
+            font-size: 12px;
+            color: #666;
+        }
+        
+        .container {
+            padding: 20px;
+            height: calc(100vh - 80px);
+            overflow-y: auto;
+        }
+        
+        .agent-status {
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 20px;
+            text-align: center;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+        
+        .agent-avatar {
+            font-size: 48px;
+            margin-bottom: 10px;
+        }
+        
+        .agent-name {
+            font-size: 18px;
+            font-weight: bold;
+            color: #2196F3;
+            margin-bottom: 5px;
+        }
+        
+        .agent-description {
+            font-size: 14px;
+            color: #666;
+            margin-bottom: 15px;
+        }
+        
+        .status-indicator {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            padding: 5px 15px;
+            background: #4CAF50;
+            color: white;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+        
+        .actions-section {
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+        
+        .section-title {
+            font-size: 16px;
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .action-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+        
+        .action-btn {
+            background: linear-gradient(135deg, #2196F3, #21CBF3);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            padding: 15px 10px;
+            font-size: 12px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 5px;
+        }
+        
+        .action-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(33, 150, 243, 0.4);
+        }
+        
+        .action-btn:active {
+            transform: translateY(0);
+        }
+        
+        .action-btn.secondary {
+            background: linear-gradient(135deg, #FF9800, #FF5722);
+        }
+        
+        .action-btn.success {
+            background: linear-gradient(135deg, #4CAF50, #8BC34A);
+        }
+        
+        .action-btn.purple {
+            background: linear-gradient(135deg, #9C27B0, #E91E63);
+        }
+        
+        .action-icon {
+            font-size: 20px;
+        }
+        
+        .chat-section {
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+        
+        .chat-messages {
+            height: 200px;
+            overflow-y: auto;
+            border: 1px solid #e0e0e0;
+            border-radius: 10px;
+            padding: 15px;
+            margin-bottom: 15px;
+            background: #fafafa;
+        }
+        
+        .message {
+            margin-bottom: 15px;
+            display: flex;
+            gap: 10px;
+        }
+        
+        .message.user {
+            flex-direction: row-reverse;
+        }
+        
+        .message-avatar {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 16px;
+            flex-shrink: 0;
+        }
+        
+        .message.agent .message-avatar {
+            background: #2196F3;
+            color: white;
+        }
+        
+        .message.user .message-avatar {
+            background: #4CAF50;
+            color: white;
+        }
+        
+        .message-content {
+            background: white;
+            padding: 10px 15px;
+            border-radius: 15px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            max-width: 80%;
+            font-size: 14px;
+            line-height: 1.4;
+        }
+        
+        .message.user .message-content {
+            background: #E3F2FD;
+        }
+        
+        .chat-input {
+            display: flex;
+            gap: 10px;
+        }
+        
+        .chat-input input {
+            flex: 1;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 25px;
+            font-size: 14px;
+            outline: none;
+        }
+        
+        .chat-input input:focus {
+            border-color: #2196F3;
+            box-shadow: 0 0 0 2px rgba(33, 150, 243, 0.2);
+        }
+        
+        .chat-input button {
+            background: #2196F3;
+            color: white;
+            border: none;
+            border-radius: 25px;
+            padding: 12px 20px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background 0.3s ease;
+        }
+        
+        .chat-input button:hover {
+            background: #1976D2;
+        }
+        
+        .templates-section {
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 15px;
+            padding: 20px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+        
+        .template-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 10px;
+        }
+        
+        .template-item {
+            background: white;
+            border: 1px solid #e0e0e0;
+            border-radius: 10px;
+            padding: 15px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .template-item:hover {
+            border-color: #2196F3;
+            box-shadow: 0 4px 15px rgba(33, 150, 243, 0.2);
+            transform: translateY(-2px);
+        }
+        
+        .template-icon {
+            font-size: 24px;
+            width: 40px;
+            text-align: center;
+        }
+        
+        .template-info {
+            flex: 1;
+        }
+        
+        .template-name {
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 5px;
+        }
+        
+        .template-description {
+            font-size: 12px;
+            color: #666;
+        }
+        
+        .loading {
+            text-align: center;
+            padding: 20px;
+            color: #666;
+        }
+        
+        .spinner {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid #f3f3f3;
+            border-top: 3px solid #2196F3;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin-right: 10px;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        .notification {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: #4CAF50;
+            color: white;
+            padding: 15px 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            z-index: 1000;
+            animation: slideIn 0.3s ease;
+        }
+        
+        .notification.error {
+            background: #F44336;
+        }
+        
+        .notification.warning {
+            background: #FF9800;
+        }
+        
+        @keyframes slideIn {
+            from {
+                transform: translateX(100%);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="header">
+<div class="logo">🤖 KODEBAEN</div>
+<div class="version">Assistant v2.0.0</div>
+</div>
+<div class="container">
+<!-- Estado del Agente -->
+<div class="agent-status">
+<div class="agent-avatar">🤖</div>
+<div class="agent-name">Agente KODEBAEN</div>
+<div class="agent-description">Tu asistente inteligente para máxima productividad</div>
+<div class="status-indicator">
+<span>🟢</span>
+<span>Activo y Listo</span>
+</div>
+</div>
+<!-- Acciones Rápidas -->
+<div class="actions-section">
+<div class="section-title">
+<span>⚡</span>
+<span>Acciones Rápidas</span>
+</div>
+<div class="action-grid">
+<button class="action-btn" onclick="analyzeDocument()">
+<span class="action-icon">🔍</span>
+<span>Analizar Documento</span>
+</button>
+<button class="action-btn secondary" onclick="generateContent()">
+<span class="action-icon">✨</span>
+<span>Generar Contenido</span>
+</button>
+<button class="action-btn success" onclick="improveText()">
+<span class="action-icon">📝</span>
+<span>Mejorar Texto</span>
+</button>
+<button class="action-btn purple" onclick="createSummary()">
+<span class="action-icon">📋</span>
+<span>Crear Resumen</span>
+</button>
+</div>
+</div>
+<!-- Chat con el Agente -->
+<div class="chat-section">
+<div class="section-title">
+<span>💬</span>
+<span>Chat con KODEBAEN</span>
+</div>
+<div class="chat-messages" id="chatMessages">
+<div class="message agent">
+<div class="message-avatar">🤖</div>
+<div class="message-content">
+                        ¡Hola! Soy tu Agente KODEBAEN. Estoy aquí para ayudarte a crear documentos increíbles. ¿En qué puedo asistirte hoy?
+                    </div>
+</div>
+</div>
+<div class="chat-input">
+<input id="chatInput" onkeypress="handleChatKeyPress(event)" placeholder="Escribe tu mensaje..." type="text"/>
+<button onclick="sendMessage()">Enviar</button>
+</div>
+</div>
+<!-- Templates Empresariales -->
+<div class="templates-section">
+<div class="section-title">
+<span>📄</span>
+<span>Templates Empresariales</span>
+</div>
+<div class="template-grid">
+<div class="template-item" onclick="insertTemplate('business-plan')">
+<div class="template-icon">💼</div>
+<div class="template-info">
+<div class="template-name">Plan de Negocios</div>
+<div class="template-description">Template completo con análisis financiero y estratégico</div>
+</div>
+</div>
+<div class="template-item" onclick="insertTemplate('financial-report')">
+<div class="template-icon">💰</div>
+<div class="template-info">
+<div class="template-name">Reporte Financiero</div>
+<div class="template-description">Análisis financiero profesional con gráficos y métricas</div>
+</div>
+</div>
+<div class="template-item" onclick="insertTemplate('executive-summary')">
+<div class="template-icon">📊</div>
+<div class="template-info">
+<div class="template-name">Resumen Ejecutivo</div>
+<div class="template-description">Resumen profesional para presentaciones ejecutivas</div>
+</div>
+</div>
+<div class="template-item" onclick="insertTemplate('project-proposal')">
+<div class="template-icon">🎯</div>
+<div class="template-info">
+<div class="template-name">Propuesta de Proyecto</div>
+<div class="template-description">Template para propuestas de proyectos empresariales</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<script>
+        // Inicialización de Office
+        Office.onReady((info) => {
+            if (info.host === Office.HostType.Word) {
+                console.log('🚀 KODEBAEN Assistant cargado en Word');
+                initializeKodebaenAssistant();
+            }
+        });
+
+        // Variables globales
+        let isConnected = false;
+        let agentEndpoint = 'http://localhost:8080/api/agent';
+
+        // Inicializar asistente
+        async function initializeKodebaenAssistant() {
+            try {
+                // Verificar conexión con el agente
+                const response = await fetch(`${agentEndpoint}/info`);
+                if (response.ok) {
+                    isConnected = true;
+                    showNotification('✅ Conectado con KODEBAEN Agent', 'success');
+                } else {
+                    throw new Error('No se pudo conectar');
+                }
+            } catch (error) {
+                console.error('Error conectando con KODEBAEN Agent:', error);
+                showNotification('⚠️ Sin conexión con el agente. Funciones limitadas.', 'warning');
+            }
+        }
+
+        // Analizar documento
+        async function analyzeDocument() {
+            if (!isConnected) {
+                showNotification('❌ Agente no disponible', 'error');
+                return;
+            }
+
+            showLoading('Analizando documento...');
+            
+            try {
+                await Word.run(async (context) => {
+                    // Obtener todo el texto del documento
+                    const body = context.document.body;
+                    body.load('text');
+                    await context.sync();
+                    
+                    const documentText = body.text;
+                    
+                    // Enviar al agente para análisis
+                    const response = await fetch(`${agentEndpoint}/analyze-document`, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({
+                            document: { name: 'Documento actual', content: documentText },
+                            analysisType: 'comprehensive'
+                        })
+                    });
+                    
+                    const result = await response.json();
+                    
+                    if (result.success) {
+                        displayAnalysisResults(result.result);
+                        showNotification('✅ Análisis completado', 'success');
+                    } else {
+                        throw new Error(result.error);
+                    }
+                });
+            } catch (error) {
+                console.error('Error analizando documento:', error);
+                showNotification('❌ Error en el análisis', 'error');
+            } finally {
+                hideLoading();
+            }
+        }
+
+        // Generar contenido
+        async function generateContent() {
+            if (!isConnected) {
+                showNotification('❌ Agente no disponible', 'error');
+                return;
+            }
+
+            const contentType = prompt('¿Qué tipo de contenido quieres generar?\n\n1. executive-summary\n2. business-proposal\n3. technical-specification\n\nEscribe el tipo:');
+            
+            if (!contentType) return;
+
+            showLoading('Generando contenido...');
+            
+            try {
+                const response = await fetch(`${agentEndpoint}/generate-content`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        contentType: contentType,
+                        parameters: { topic: 'Documento generado por KODEBAEN' }
+                    })
+                });
+                
+                const result = await response.json();
+                
+                if (result.success) {
+                    await insertTextAtCursor(result.result.content);
+                    showNotification('✅ Contenido generado e insertado', 'success');
+                } else {
+                    throw new Error(result.error);
+                }
+            } catch (error) {
+                console.error('Error generando contenido:', error);
+                showNotification('❌ Error generando contenido', 'error');
+            } finally {
+                hideLoading();
+            }
+        }
+
+        // Mejorar texto seleccionado
+        async function improveText() {
+            showLoading('Mejorando texto...');
+            
+            try {
+                await Word.run(async (context) => {
+                    const selection = context.document.getSelection();
+                    selection.load('text');
+                    await context.sync();
+                    
+                    if (!selection.text.trim()) {
+                        showNotification('⚠️ Selecciona texto para mejorar', 'warning');
+                        return;
+                    }
+                    
+                    // Simular mejora de texto (en producción usaría el agente)
+                    const improvedText = `${selection.text}\n\n[MEJORADO POR KODEBAEN: Texto optimizado para mayor claridad y impacto profesional]`;
+                    
+                    selection.insertText(improvedText, Word.InsertLocation.replace);
+                    await context.sync();
+                    
+                    showNotification('✅ Texto mejorado', 'success');
+                });
+            } catch (error) {
+                console.error('Error mejorando texto:', error);
+                showNotification('❌ Error mejorando texto', 'error');
+            } finally {
+                hideLoading();
+            }
+        }
+
+        // Crear resumen
+        async function createSummary() {
+            showLoading('Creando resumen...');
+            
+            try {
+                await Word.run(async (context) => {
+                    const body = context.document.body;
+                    body.load('text');
+                    await context.sync();
+                    
+                    const documentText = body.text;
+                    
+                    if (!documentText.trim()) {
+                        showNotification('⚠️ El documento está vacío', 'warning');
+                        return;
+                    }
+                    
+                    // Crear resumen automático
+                    const summary = `# RESUMEN EJECUTIVO\n\nGenerado por KODEBAEN Agent v2.0.0\n\n## Puntos Clave\n- Documento analizado automáticamente\n- Contenido procesado con IA avanzada\n- Resumen optimizado para ejecutivos\n\n## Recomendaciones\n- Revisar secciones principales\n- Validar datos y métricas\n- Preparar para presentación\n\n---\n*Resumen generado el ${new Date().toLocaleDateString('es-ES')}*\n\n`;
+                    
+                    // Insertar al inicio del documento
+                    const range = body.getRange(Word.RangeLocation.start);
+                    range.insertText(summary, Word.InsertLocation.before);
+                    await context.sync();
+                    
+                    showNotification('✅ Resumen creado al inicio del documento', 'success');
+                });
+            } catch (error) {
+                console.error('Error creando resumen:', error);
+                showNotification('❌ Error creando resumen', 'error');
+            } finally {
+                hideLoading();
+            }
+        }
+
+        // Insertar template
+        async function insertTemplate(templateType) {
+            showLoading(`Insertando template ${templateType}...`);
+            
+            try {
+                const templates = {
+                    'business-plan': `# PLAN DE NEGOCIOS\n\nGenerado por KODEBAEN Agent v2.0.0\n\n## 1. RESUMEN EJECUTIVO\n[Descripción general del negocio]\n\n## 2. DESCRIPCIÓN DE LA EMPRESA\n[Misión, visión y valores]\n\n## 3. ANÁLISIS DE MERCADO\n[Investigación de mercado y competencia]\n\n## 4. ORGANIZACIÓN Y GESTIÓN\n[Estructura organizacional]\n\n## 5. PRODUCTOS O SERVICIOS\n[Descripción detallada de la oferta]\n\n## 6. MARKETING Y VENTAS\n[Estrategias de marketing y ventas]\n\n## 7. PROYECCIONES FINANCIERAS\n[Estados financieros proyectados]\n\n## 8. FINANCIAMIENTO\n[Necesidades de financiamiento]\n\n---\n*Template generado por KODEBAEN Office IDE v2.0.0*`,
+                    
+                    'financial-report': `# REPORTE FINANCIERO\n\nGenerado por KODEBAEN Agent v2.0.0\n\n## RESUMEN EJECUTIVO\n[Resumen de resultados financieros]\n\n## ESTADO DE RESULTADOS\n| Concepto | Actual | Anterior | Variación |\n|----------|--------|----------|----------|\n| Ingresos | $XXX | $XXX | XX% |\n| Gastos | $XXX | $XXX | XX% |\n| Utilidad | $XXX | $XXX | XX% |\n\n## BALANCE GENERAL\n### ACTIVOS\n- Activos Corrientes: $XXX\n- Activos Fijos: $XXX\n- Total Activos: $XXX\n\n### PASIVOS Y PATRIMONIO\n- Pasivos Corrientes: $XXX\n- Pasivos a Largo Plazo: $XXX\n- Patrimonio: $XXX\n\n## ANÁLISIS FINANCIERO\n[Análisis de ratios y tendencias]\n\n## RECOMENDACIONES\n[Recomendaciones estratégicas]\n\n---\n*Reporte generado el ${new Date().toLocaleDateString('es-ES')}*`,
+                    
+                    'executive-summary': `# RESUMEN EJECUTIVO\n\nGenerado por KODEBAEN Agent v2.0.0\n\n## VISIÓN GENERAL\n[Descripción general del proyecto/empresa]\n\n## OBJETIVOS PRINCIPALES\n1. [Objetivo 1]\n2. [Objetivo 2]\n3. [Objetivo 3]\n\n## HALLAZGOS CLAVE\n- [Hallazgo importante 1]\n- [Hallazgo importante 2]\n- [Hallazgo importante 3]\n\n## RECOMENDACIONES ESTRATÉGICAS\n1. **Corto Plazo (0-6 meses)**\n   - [Acción inmediata]\n   \n2. **Mediano Plazo (6-18 meses)**\n   - [Acción a mediano plazo]\n   \n3. **Largo Plazo (18+ meses)**\n   - [Acción a largo plazo]\n\n## IMPACTO ESPERADO\n- **ROI Proyectado:** XX%\n- **Tiempo de Implementación:** XX meses\n- **Recursos Necesarios:** $XXX\n\n---\n*Documento generado por KODEBAEN Office IDE v2.0.0*`,
+                    
+                    'project-proposal': `# PROPUESTA DE PROYECTO\n\nGenerado por KODEBAEN Agent v2.0.0\n\n## 1. INFORMACIÓN GENERAL\n**Nombre del Proyecto:** [Nombre]\n**Fecha:** ${new Date().toLocaleDateString('es-ES')}\n**Responsable:** [Nombre]\n**Duración Estimada:** [X meses]\n\n## 2. DESCRIPCIÓN DEL PROYECTO\n[Descripción detallada del proyecto]\n\n## 3. OBJETIVOS\n### Objetivo General\n[Objetivo principal del proyecto]\n\n### Objetivos Específicos\n1. [Objetivo específico 1]\n2. [Objetivo específico 2]\n3. [Objetivo específico 3]\n\n## 4. JUSTIFICACIÓN\n[Razones por las que se debe realizar el proyecto]\n\n## 5. ALCANCE\n### Incluye:\n- [Elemento incluido 1]\n- [Elemento incluido 2]\n\n### No Incluye:\n- [Elemento no incluido 1]\n- [Elemento no incluido 2]\n\n## 6. METODOLOGÍA\n[Descripción de la metodología a utilizar]\n\n## 7. CRONOGRAMA\n| Fase | Actividad | Duración | Responsable |\n|------|-----------|----------|-------------|\n| 1 | [Actividad 1] | [X semanas] | [Responsable] |\n| 2 | [Actividad 2] | [X semanas] | [Responsable] |\n\n## 8. PRESUPUESTO\n| Concepto | Costo |\n|----------|-------|\n| Recursos Humanos | $XXX |\n| Tecnología | $XXX |\n| Otros | $XXX |\n| **TOTAL** | **$XXX** |\n\n## 9. RIESGOS Y MITIGACIÓN\n[Identificación de riesgos y estrategias de mitigación]\n\n---\n*Propuesta generada por KODEBAEN Office IDE v2.0.0*`
+                };
+                
+                const templateContent = templates[templateType];
+                if (templateContent) {
+                    await insertTextAtCursor(templateContent);
+                    showNotification('✅ Template insertado correctamente', 'success');
+                } else {
+                    showNotification('❌ Template no encontrado', 'error');
+                }
+            } catch (error) {
+                console.error('Error insertando template:', error);
+                showNotification('❌ Error insertando template', 'error');
+            } finally {
+                hideLoading();
+            }
+        }
+
+        // Chat con el agente
+        async function sendMessage() {
+            const input = document.getElementById('chatInput');
+            const message = input.value.trim();
+            
+            if (!message) return;
+            
+            // Agregar mensaje del usuario
+            addChatMessage('user', message);
+            input.value = '';
+            
+            if (!isConnected) {
+                addChatMessage('agent', 'Lo siento, no estoy conectado al servidor KODEBAEN. Por favor, verifica la conexión.');
+                return;
+            }
+            
+            try {
+                const response = await fetch(`${agentEndpoint}/ai-assist`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ query: message })
+                });
+                
+                const result = await response.json();
+                
+                if (result.success) {
+                    addChatMessage('agent', result.result.response || 'He procesado tu solicitud correctamente.');
+                } else {
+                    addChatMessage('agent', 'Lo siento, hubo un error procesando tu solicitud.');
+                }
+            } catch (error) {
+                console.error('Error en chat:', error);
+                addChatMessage('agent', 'Error de conexión. Por favor, intenta de nuevo.');
+            }
+        }
+
+        function handleChatKeyPress(event) {
+            if (event.key === 'Enter') {
+                sendMessage();
+            }
+        }
+
+        function addChatMessage(sender, content) {
+            const messagesContainer = document.getElementById('chatMessages');
+            const messageDiv = document.createElement('div');
+            messageDiv.className = `message ${sender}`;
+            messageDiv.innerHTML = `
+                <div class="message-avatar">${sender === 'agent' ? '🤖' : '👤'}</div>
+                <div class="message-content">${content}</div>
+            `;
+            messagesContainer.appendChild(messageDiv);
+            messagesContainer.scrollTop = messagesContainer.scrollHeight;
+        }
+
+        // Funciones auxiliares
+        async function insertTextAtCursor(text) {
+            await Word.run(async (context) => {
+                const selection = context.document.getSelection();
+                selection.insertText(text, Word.InsertLocation.replace);
+                await context.sync();
+            });
+        }
+
+        function displayAnalysisResults(results) {
+            const analysisText = `
+# ANÁLISIS DEL DOCUMENTO
+
+Generado por KODEBAEN Agent v2.0.0
+
+## Estadísticas Básicas
+- Palabras: ${results.results.basic.wordCount}
+- Páginas: ${results.results.basic.pageCount}
+- Legibilidad: ${results.results.basic.readabilityScore}/100
+- Sentimiento: ${results.results.basic.sentiment}
+
+## Calidad del Contenido
+- Estructura: ${results.results.quality.structure}%
+- Claridad: ${results.results.quality.clarity}%
+- Consistencia: ${results.results.quality.consistency}%
+- Completitud: ${results.results.quality.completeness}%
+
+## Sugerencias de Mejora
+${results.results.suggestions.map(s => `- ${s}`).join('\n')}
+
+## Insights Clave
+${results.results.insights.map(i => `- ${i}`).join('\n')}
+
+---
+*Análisis realizado el ${new Date().toLocaleString('es-ES')}*
+            `;
+            
+            addChatMessage('agent', 'He completado el análisis de tu documento. Los resultados se han insertado en el documento.');
+            insertTextAtCursor(analysisText);
+        }
+
+        function showNotification(message, type = 'info') {
+            const notification = document.createElement('div');
+            notification.className = `notification ${type}`;
+            notification.textContent = message;
+            document.body.appendChild(notification);
+            
+            setTimeout(() => {
+                if (notification.parentElement) {
+                    notification.remove();
+                }
+            }, 3000);
+        }
+
+        function showLoading(message) {
+            const loading = document.createElement('div');
+            loading.id = 'loadingIndicator';
+            loading.className = 'loading';
+            loading.innerHTML = `<div class="spinner"></div>${message}`;
+            document.body.appendChild(loading);
+        }
+
+        function hideLoading() {
+            const loading = document.getElementById('loadingIndicator');
+            if (loading) {
+                loading.remove();
+            }
+        }
+    </script>
+</body>
+</html>

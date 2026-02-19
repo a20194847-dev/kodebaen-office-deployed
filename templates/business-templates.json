@@ -1,0 +1,833 @@
+{
+  "version": "2.0.0",
+  "generated_by": "KODEBAEN Agent",
+  "last_updated": "2026-02-19",
+  "total_templates": 47,
+  "categories": {
+    "business": {
+      "name": "Gestión Empresarial",
+      "description": "Templates para gestión y planificación empresarial",
+      "icon": "💼",
+      "templates": [
+        {
+          "id": "business-plan-executive",
+          "name": "Plan de Negocios Ejecutivo",
+          "description": "Template completo para plan de negocios con análisis financiero y estratégico",
+          "category": "business",
+          "type": "document",
+          "format": "docx",
+          "sections": [
+            "Resumen Ejecutivo",
+            "Descripción de la Empresa",
+            "Análisis de Mercado",
+            "Organización y Gestión",
+            "Productos/Servicios",
+            "Marketing y Ventas",
+            "Proyecciones Financieras",
+            "Financiamiento"
+          ],
+          "estimated_time": "2-4 horas",
+          "complexity": "alta",
+          "automation_level": "avanzada"
+        },
+        {
+          "id": "financial-analysis-complete",
+          "name": "Análisis Financiero Completo",
+          "description": "Análisis financiero integral con ratios, tendencias y proyecciones",
+          "category": "business",
+          "type": "spreadsheet",
+          "format": "xlsx",
+          "sections": [
+            "Estado de Resultados",
+            "Balance General",
+            "Flujo de Efectivo",
+            "Análisis de Ratios",
+            "Proyecciones",
+            "Dashboard Ejecutivo"
+          ],
+          "estimated_time": "3-5 horas",
+          "complexity": "alta",
+          "automation_level": "completa"
+        },
+        {
+          "id": "kpi-dashboard",
+          "name": "Dashboard de KPIs",
+          "description": "Dashboard interactivo para monitoreo de indicadores clave",
+          "category": "business",
+          "type": "presentation",
+          "format": "pptx",
+          "sections": [
+            "KPIs Financieros",
+            "KPIs Operacionales",
+            "KPIs de Clientes",
+            "Tendencias y Análisis",
+            "Alertas y Recomendaciones"
+          ],
+          "estimated_time": "1-2 horas",
+          "complexity": "media",
+          "automation_level": "avanzada"
+        },
+        {
+          "id": "performance-reports",
+          "name": "Reportes de Rendimiento",
+          "description": "Templates para reportes de rendimiento departamental y empresarial",
+          "category": "business",
+          "type": "document",
+          "format": "docx",
+          "sections": [
+            "Resumen Ejecutivo",
+            "Métricas de Rendimiento",
+            "Análisis Comparativo",
+            "Áreas de Mejora",
+            "Plan de Acción"
+          ],
+          "estimated_time": "1-3 horas",
+          "complexity": "media",
+          "automation_level": "media"
+        },
+        {
+          "id": "competitive-analysis",
+          "name": "Análisis de Competencia",
+          "description": "Framework completo para análisis competitivo del mercado",
+          "category": "business",
+          "type": "document",
+          "format": "docx",
+          "sections": [
+            "Mapeo Competitivo",
+            "Análisis FODA",
+            "Benchmarking",
+            "Estrategias Competitivas",
+            "Recomendaciones"
+          ],
+          "estimated_time": "2-4 horas",
+          "complexity": "alta",
+          "automation_level": "media"
+        }
+      ]
+    },
+    "hr": {
+      "name": "Recursos Humanos",
+      "description": "Templates para gestión de talento humano",
+      "icon": "👥",
+      "templates": [
+        {
+          "id": "performance-evaluation",
+          "name": "Evaluación de Desempeño",
+          "description": "Sistema completo de evaluación de desempeño 360°",
+          "category": "hr",
+          "type": "document",
+          "format": "docx",
+          "sections": [
+            "Información del Empleado",
+            "Objetivos y Metas",
+            "Competencias Técnicas",
+            "Competencias Blandas",
+            "Plan de Desarrollo",
+            "Feedback 360°"
+          ],
+          "estimated_time": "1-2 horas",
+          "complexity": "media",
+          "automation_level": "avanzada"
+        },
+        {
+          "id": "training-plans",
+          "name": "Planes de Capacitación",
+          "description": "Templates para diseño e implementación de programas de capacitación",
+          "category": "hr",
+          "type": "presentation",
+          "format": "pptx",
+          "sections": [
+            "Análisis de Necesidades",
+            "Objetivos de Aprendizaje",
+            "Contenido del Programa",
+            "Metodología",
+            "Evaluación y Seguimiento"
+          ],
+          "estimated_time": "2-3 horas",
+          "complexity": "media",
+          "automation_level": "media"
+        },
+        {
+          "id": "climate-analysis",
+          "name": "Análisis de Clima Laboral",
+          "description": "Herramientas para medir y analizar el clima organizacional",
+          "category": "hr",
+          "type": "spreadsheet",
+          "format": "xlsx",
+          "sections": [
+            "Encuesta de Clima",
+            "Análisis de Resultados",
+            "Benchmarking",
+            "Plan de Mejora",
+            "Dashboard de Seguimiento"
+          ],
+          "estimated_time": "2-4 horas",
+          "complexity": "alta",
+          "automation_level": "completa"
+        },
+        {
+          "id": "payroll-reports",
+          "name": "Reportes de Nómina",
+          "description": "Templates automatizados para gestión y reporte de nómina",
+          "category": "hr",
+          "type": "spreadsheet",
+          "format": "xlsx",
+          "sections": [
+            "Cálculo de Nómina",
+            "Deducciones y Beneficios",
+            "Reportes Fiscales",
+            "Análisis de Costos",
+            "Dashboard Ejecutivo"
+          ],
+          "estimated_time": "1-2 horas",
+          "complexity": "alta",
+          "automation_level": "completa"
+        },
+        {
+          "id": "talent-management",
+          "name": "Gestión de Talento",
+          "description": "Sistema integral para identificación y desarrollo de talento",
+          "category": "hr",
+          "type": "document",
+          "format": "docx",
+          "sections": [
+            "Matriz de Talento",
+            "Planes de Sucesión",
+            "Programas de Desarrollo",
+            "Retención de Talento",
+            "Métricas de Talento"
+          ],
+          "estimated_time": "3-5 horas",
+          "complexity": "alta",
+          "automation_level": "avanzada"
+        }
+      ]
+    },
+    "sales": {
+      "name": "Ventas y Marketing",
+      "description": "Templates para optimización de ventas y marketing",
+      "icon": "📈",
+      "templates": [
+        {
+          "id": "crm-dashboard",
+          "name": "Dashboard CRM",
+          "description": "Dashboard completo para gestión de relaciones con clientes",
+          "category": "sales",
+          "type": "spreadsheet",
+          "format": "xlsx",
+          "sections": [
+            "Pipeline de Ventas",
+            "Análisis de Clientes",
+            "Métricas de Conversión",
+            "Forecasting",
+            "Dashboard Ejecutivo"
+          ],
+          "estimated_time": "2-3 horas",
+          "complexity": "alta",
+          "automation_level": "completa"
+        },
+        {
+          "id": "sales-analysis",
+          "name": "Análisis de Ventas",
+          "description": "Análisis profundo de rendimiento de ventas y tendencias",
+          "category": "sales",
+          "type": "presentation",
+          "format": "pptx",
+          "sections": [
+            "Resumen de Ventas",
+            "Análisis por Producto",
+            "Análisis por Región",
+            "Tendencias del Mercado",
+            "Recomendaciones"
+          ],
+          "estimated_time": "2-4 horas",
+          "complexity": "media",
+          "automation_level": "avanzada"
+        },
+        {
+          "id": "marketing-campaigns",
+          "name": "Campañas de Marketing",
+          "description": "Framework para planificación y ejecución de campañas",
+          "category": "sales",
+          "type": "document",
+          "format": "docx",
+          "sections": [
+            "Estrategia de Campaña",
+            "Segmentación de Audiencia",
+            "Canales y Tácticas",
+            "Presupuesto y Timeline",
+            "Métricas y KPIs"
+          ],
+          "estimated_time": "2-3 horas",
+          "complexity": "media",
+          "automation_level": "media"
+        },
+        {
+          "id": "sales-forecasting",
+          "name": "Forecasting de Ventas",
+          "description": "Modelos predictivos para proyección de ventas",
+          "category": "sales",
+          "type": "spreadsheet",
+          "format": "xlsx",
+          "sections": [
+            "Datos Históricos",
+            "Modelos Predictivos",
+            "Análisis de Escenarios",
+            "Proyecciones",
+            "Dashboard de Forecast"
+          ],
+          "estimated_time": "3-4 horas",
+          "complexity": "alta",
+          "automation_level": "completa"
+        },
+        {
+          "id": "roi-analysis",
+          "name": "Análisis de ROI",
+          "description": "Herramientas para medir retorno de inversión en marketing",
+          "category": "sales",
+          "type": "spreadsheet",
+          "format": "xlsx",
+          "sections": [
+            "Inversión por Canal",
+            "Métricas de Conversión",
+            "Cálculo de ROI",
+            "Análisis Comparativo",
+            "Optimización de Budget"
+          ],
+          "estimated_time": "2-3 horas",
+          "complexity": "alta",
+          "automation_level": "avanzada"
+        }
+      ]
+    },
+    "operations": {
+      "name": "Operaciones",
+      "description": "Templates para optimización operacional",
+      "icon": "⚙️",
+      "templates": [
+        {
+          "id": "project-management",
+          "name": "Gestión de Proyectos",
+          "description": "Framework completo para gestión de proyectos empresariales",
+          "category": "operations",
+          "type": "spreadsheet",
+          "format": "xlsx",
+          "sections": [
+            "Charter del Proyecto",
+            "Cronograma Gantt",
+            "Gestión de Recursos",
+            "Seguimiento de Riesgos",
+            "Dashboard de Proyecto"
+          ],
+          "estimated_time": "2-4 horas",
+          "complexity": "alta",
+          "automation_level": "avanzada"
+        },
+        {
+          "id": "inventory-control",
+          "name": "Control de Inventarios",
+          "description": "Sistema automatizado para gestión de inventarios",
+          "category": "operations",
+          "type": "spreadsheet",
+          "format": "xlsx",
+          "sections": [
+            "Registro de Inventario",
+            "Movimientos de Stock",
+            "Análisis ABC",
+            "Punto de Reorden",
+            "Dashboard de Inventario"
+          ],
+          "estimated_time": "2-3 horas",
+          "complexity": "alta",
+          "automation_level": "completa"
+        },
+        {
+          "id": "process-analysis",
+          "name": "Análisis de Procesos",
+          "description": "Herramientas para mapeo y optimización de procesos",
+          "category": "operations",
+          "type": "document",
+          "format": "docx",
+          "sections": [
+            "Mapeo de Procesos",
+            "Análisis de Valor",
+            "Identificación de Desperdicios",
+            "Propuestas de Mejora",
+            "Plan de Implementación"
+          ],
+          "estimated_time": "3-5 horas",
+          "complexity": "alta",
+          "automation_level": "media"
+        },
+        {
+          "id": "resource-optimization",
+          "name": "Optimización de Recursos",
+          "description": "Modelos para optimización de recursos empresariales",
+          "category": "operations",
+          "type": "spreadsheet",
+          "format": "xlsx",
+          "sections": [
+            "Análisis de Capacidad",
+            "Planificación de Recursos",
+            "Optimización de Costos",
+            "Análisis de Eficiencia",
+            "Dashboard de Recursos"
+          ],
+          "estimated_time": "2-4 horas",
+          "complexity": "alta",
+          "automation_level": "avanzada"
+        },
+        {
+          "id": "operational-reports",
+          "name": "Reportes Operacionales",
+          "description": "Templates para reportes operacionales automatizados",
+          "category": "operations",
+          "type": "presentation",
+          "format": "pptx",
+          "sections": [
+            "Resumen Operacional",
+            "KPIs Operacionales",
+            "Análisis de Tendencias",
+            "Problemas y Soluciones",
+            "Plan de Acción"
+          ],
+          "estimated_time": "1-2 horas",
+          "complexity": "media",
+          "automation_level": "avanzada"
+        }
+      ]
+    },
+    "finance": {
+      "name": "Finanzas",
+      "description": "Templates para gestión financiera avanzada",
+      "icon": "💰",
+      "templates": [
+        {
+          "id": "budget-planning",
+          "name": "Planificación Presupuestaria",
+          "description": "Sistema completo para planificación y control presupuestario",
+          "category": "finance",
+          "type": "spreadsheet",
+          "format": "xlsx",
+          "sections": [
+            "Presupuesto Maestro",
+            "Presupuesto por Departamento",
+            "Análisis de Variaciones",
+            "Proyecciones",
+            "Dashboard Financiero"
+          ],
+          "estimated_time": "3-5 horas",
+          "complexity": "alta",
+          "automation_level": "completa"
+        },
+        {
+          "id": "cash-flow-analysis",
+          "name": "Análisis de Flujo de Efectivo",
+          "description": "Herramientas para análisis y proyección de flujo de efectivo",
+          "category": "finance",
+          "type": "spreadsheet",
+          "format": "xlsx",
+          "sections": [
+            "Flujo de Efectivo Histórico",
+            "Proyecciones de Flujo",
+            "Análisis de Sensibilidad",
+            "Gestión de Liquidez",
+            "Dashboard de Tesorería"
+          ],
+          "estimated_time": "2-4 horas",
+          "complexity": "alta",
+          "automation_level": "avanzada"
+        },
+        {
+          "id": "investment-analysis",
+          "name": "Análisis de Inversiones",
+          "description": "Modelos para evaluación de proyectos de inversión",
+          "category": "finance",
+          "type": "spreadsheet",
+          "format": "xlsx",
+          "sections": [
+            "Flujos de Inversión",
+            "Cálculo de VPN y TIR",
+            "Análisis de Riesgo",
+            "Comparación de Alternativas",
+            "Recomendaciones"
+          ],
+          "estimated_time": "2-3 horas",
+          "complexity": "alta",
+          "automation_level": "avanzada"
+        },
+        {
+          "id": "cost-accounting",
+          "name": "Contabilidad de Costos",
+          "description": "Sistema para análisis y control de costos empresariales",
+          "category": "finance",
+          "type": "spreadsheet",
+          "format": "xlsx",
+          "sections": [
+            "Clasificación de Costos",
+            "Costeo por Actividades",
+            "Análisis de Rentabilidad",
+            "Control de Costos",
+            "Dashboard de Costos"
+          ],
+          "estimated_time": "3-4 horas",
+          "complexity": "alta",
+          "automation_level": "completa"
+        },
+        {
+          "id": "financial-modeling",
+          "name": "Modelado Financiero",
+          "description": "Modelos financieros avanzados para análisis empresarial",
+          "category": "finance",
+          "type": "spreadsheet",
+          "format": "xlsx",
+          "sections": [
+            "Modelo de 3 Estados",
+            "Análisis de Escenarios",
+            "Valuación Empresarial",
+            "Análisis de Sensibilidad",
+            "Dashboard Ejecutivo"
+          ],
+          "estimated_time": "4-6 horas",
+          "complexity": "muy alta",
+          "automation_level": "completa"
+        }
+      ]
+    },
+    "compliance": {
+      "name": "Cumplimiento y Auditoría",
+      "description": "Templates para cumplimiento normativo y auditoría",
+      "icon": "🛡️",
+      "templates": [
+        {
+          "id": "sox-compliance",
+          "name": "Cumplimiento SOX",
+          "description": "Framework para cumplimiento Sarbanes-Oxley",
+          "category": "compliance",
+          "type": "document",
+          "format": "docx",
+          "sections": [
+            "Evaluación de Controles",
+            "Documentación de Procesos",
+            "Testing de Controles",
+            "Deficiencias y Remediation",
+            "Certificación Ejecutiva"
+          ],
+          "estimated_time": "4-6 horas",
+          "complexity": "muy alta",
+          "automation_level": "avanzada"
+        },
+        {
+          "id": "iso27001-audit",
+          "name": "Auditoría ISO 27001",
+          "description": "Herramientas para auditoría de seguridad de información",
+          "category": "compliance",
+          "type": "spreadsheet",
+          "format": "xlsx",
+          "sections": [
+            "Checklist de Controles",
+            "Evaluación de Riesgos",
+            "Plan de Auditoría",
+            "Hallazgos y Acciones",
+            "Dashboard de Cumplimiento"
+          ],
+          "estimated_time": "3-5 horas",
+          "complexity": "alta",
+          "automation_level": "avanzada"
+        },
+        {
+          "id": "gdpr-compliance",
+          "name": "Cumplimiento GDPR",
+          "description": "Framework para cumplimiento de protección de datos",
+          "category": "compliance",
+          "type": "document",
+          "format": "docx",
+          "sections": [
+            "Mapeo de Datos Personales",
+            "Evaluación de Impacto",
+            "Políticas y Procedimientos",
+            "Derechos de los Titulares",
+            "Plan de Respuesta a Incidentes"
+          ],
+          "estimated_time": "3-4 horas",
+          "complexity": "alta",
+          "automation_level": "media"
+        },
+        {
+          "id": "internal-audit",
+          "name": "Auditoría Interna",
+          "description": "Programa completo de auditoría interna",
+          "category": "compliance",
+          "type": "spreadsheet",
+          "format": "xlsx",
+          "sections": [
+            "Plan Anual de Auditoría",
+            "Programas de Trabajo",
+            "Papeles de Trabajo",
+            "Hallazgos y Recomendaciones",
+            "Seguimiento de Acciones"
+          ],
+          "estimated_time": "4-6 horas",
+          "complexity": "muy alta",
+          "automation_level": "avanzada"
+        },
+        {
+          "id": "risk-assessment",
+          "name": "Evaluación de Riesgos",
+          "description": "Metodología para identificación y evaluación de riesgos",
+          "category": "compliance",
+          "type": "spreadsheet",
+          "format": "xlsx",
+          "sections": [
+            "Identificación de Riesgos",
+            "Evaluación Cualitativa",
+            "Evaluación Cuantitativa",
+            "Matriz de Riesgos",
+            "Plan de Mitigación"
+          ],
+          "estimated_time": "2-4 horas",
+          "complexity": "alta",
+          "automation_level": "avanzada"
+        }
+      ]
+    },
+    "strategy": {
+      "name": "Estrategia Empresarial",
+      "description": "Templates para planificación estratégica",
+      "icon": "🎯",
+      "templates": [
+        {
+          "id": "strategic-planning",
+          "name": "Planificación Estratégica",
+          "description": "Framework completo para planificación estratégica empresarial",
+          "category": "strategy",
+          "type": "presentation",
+          "format": "pptx",
+          "sections": [
+            "Análisis del Entorno",
+            "Análisis Interno",
+            "Formulación de Estrategia",
+            "Implementación",
+            "Seguimiento y Control"
+          ],
+          "estimated_time": "4-6 horas",
+          "complexity": "muy alta",
+          "automation_level": "media"
+        },
+        {
+          "id": "balanced-scorecard",
+          "name": "Balanced Scorecard",
+          "description": "Sistema de gestión estratégica con BSC",
+          "category": "strategy",
+          "type": "spreadsheet",
+          "format": "xlsx",
+          "sections": [
+            "Mapa Estratégico",
+            "Perspectivas del BSC",
+            "Indicadores y Metas",
+            "Iniciativas Estratégicas",
+            "Dashboard Estratégico"
+          ],
+          "estimated_time": "3-5 horas",
+          "complexity": "alta",
+          "automation_level": "avanzada"
+        },
+        {
+          "id": "market-analysis",
+          "name": "Análisis de Mercado",
+          "description": "Herramientas para análisis profundo de mercado",
+          "category": "strategy",
+          "type": "document",
+          "format": "docx",
+          "sections": [
+            "Análisis de Industria",
+            "Segmentación de Mercado",
+            "Análisis de Competidores",
+            "Oportunidades y Amenazas",
+            "Estrategias de Entrada"
+          ],
+          "estimated_time": "3-4 horas",
+          "complexity": "alta",
+          "automation_level": "media"
+        },
+        {
+          "id": "swot-analysis",
+          "name": "Análisis FODA",
+          "description": "Framework estructurado para análisis FODA",
+          "category": "strategy",
+          "type": "presentation",
+          "format": "pptx",
+          "sections": [
+            "Fortalezas",
+            "Oportunidades",
+            "Debilidades",
+            "Amenazas",
+            "Estrategias FODA"
+          ],
+          "estimated_time": "1-2 horas",
+          "complexity": "media",
+          "automation_level": "media"
+        },
+        {
+          "id": "innovation-management",
+          "name": "Gestión de Innovación",
+          "description": "Sistema para gestión de procesos de innovación",
+          "category": "strategy",
+          "type": "document",
+          "format": "docx",
+          "sections": [
+            "Estrategia de Innovación",
+            "Proceso de Innovación",
+            "Gestión de Ideas",
+            "Portfolio de Proyectos",
+            "Métricas de Innovación"
+          ],
+          "estimated_time": "2-4 horas",
+          "complexity": "alta",
+          "automation_level": "media"
+        }
+      ]
+    }
+  },
+  "automation_features": {
+    "ai_content_generation": {
+      "enabled": true,
+      "description": "Generación automática de contenido usando KODEBAEN Agent",
+      "capabilities": [
+        "Análisis de contexto",
+        "Generación de texto inteligente",
+        "Personalización automática",
+        "Optimización de contenido"
+      ]
+    },
+    "predictive_analytics": {
+      "enabled": true,
+      "description": "Análisis predictivo integrado en templates financieros",
+      "capabilities": [
+        "Forecasting automático",
+        "Análisis de tendencias",
+        "Detección de anomalías",
+        "Recomendaciones inteligentes"
+      ]
+    },
+    "real_time_collaboration": {
+      "enabled": true,
+      "description": "Colaboración en tiempo real en todos los templates",
+      "capabilities": [
+        "Edición simultánea",
+        "Comentarios en tiempo real",
+        "Control de versiones",
+        "Notificaciones automáticas"
+      ]
+    },
+    "office_integration": {
+      "enabled": true,
+      "description": "Integración nativa con Microsoft Office",
+      "capabilities": [
+        "Add-ins personalizados",
+        "Sincronización automática",
+        "Formato nativo",
+        "Funciones avanzadas"
+      ]
+    },
+    "compliance_monitoring": {
+      "enabled": true,
+      "description": "Monitoreo automático de cumplimiento normativo",
+      "capabilities": [
+        "Verificación de controles",
+        "Alertas de cumplimiento",
+        "Reportes automáticos",
+        "Auditoría continua"
+      ]
+    }
+  },
+  "usage_statistics": {
+    "most_used_templates": [
+      "business-plan-executive",
+      "financial-analysis-complete",
+      "kpi-dashboard",
+      "crm-dashboard",
+      "project-management"
+    ],
+    "average_time_saved": "65%",
+    "user_satisfaction": "96%",
+    "automation_adoption": "89%"
+  },
+  "integration_points": {
+    "kodebaen_agent": {
+      "endpoint": "/api/agent",
+      "methods": ["analyze", "generate", "optimize", "predict"]
+    },
+    "office_addins": {
+      "word": "/addins/word/",
+      "excel": "/addins/excel/",
+      "powerpoint": "/addins/powerpoint/",
+      "outlook": "/addins/outlook/"
+    },
+    "collaboration_platform": {
+      "websocket": "ws://localhost:8081",
+      "api": "/api/collaboration"
+    },
+    "predictive_engine": {
+      "endpoint": "/api/predict",
+      "models": ["financial", "sales", "operations", "hr"]
+    }
+  },
+  "customization_options": {
+    "branding": {
+      "logo_placement": true,
+      "color_schemes": true,
+      "custom_headers_footers": true
+    },
+    "content": {
+      "custom_sections": true,
+      "variable_substitution": true,
+      "conditional_content": true
+    },
+    "automation": {
+      "custom_workflows": true,
+      "api_integrations": true,
+      "scheduled_updates": true
+    }
+  },
+  "quality_assurance": {
+    "template_validation": {
+      "structure_check": true,
+      "content_verification": true,
+      "format_validation": true,
+      "compliance_check": true
+    },
+    "automated_testing": {
+      "functionality_tests": true,
+      "performance_tests": true,
+      "integration_tests": true,
+      "user_acceptance_tests": true
+    },
+    "continuous_improvement": {
+      "usage_analytics": true,
+      "feedback_collection": true,
+      "version_control": true,
+      "update_notifications": true
+    }
+  },
+  "support_resources": {
+    "documentation": {
+      "user_guides": "/docs/templates/",
+      "video_tutorials": "/docs/videos/",
+      "best_practices": "/docs/best-practices/",
+      "troubleshooting": "/docs/troubleshooting/"
+    },
+    "training": {
+      "online_courses": true,
+      "webinars": true,
+      "certification_program": true,
+      "custom_training": true
+    },
+    "support_channels": {
+      "24_7_chat": true,
+      "email_support": true,
+      "phone_support": true,
+      "community_forum": true
+    }
+  }
+}

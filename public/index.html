@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+
+<html lang="es">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>KODEBAEN Office IDE v2.0.0 - Revolucionando la Productividad Empresarial</title>
+<!-- Meta tags para SEO y redes sociales -->
+<meta content="KODEBAEN Office IDE v2.0.0 - El sistema más avanzado de productividad empresarial con IA, análisis predictivo y automatización inteligente." name="description"/>
+<meta content="KODEBAEN, Office, IDE, IA, Productividad, Empresarial, Automatización, Análisis Predictivo" name="keywords"/>
+<meta content="KODEBAEN Team" name="author"/>
+<!-- Open Graph -->
+<meta content="KODEBAEN Office IDE v2.0.0" property="og:title"/>
+<meta content="Revolucionando la productividad empresarial con IA avanzada" property="og:description"/>
+<meta content="website" property="og:type"/>
+<meta content="/assets/kodebaen-logo.png" property="og:image"/>
+<!-- Favicon -->
+<link href="/assets/favicon.ico" rel="icon" type="image/x-icon"/>
+<!-- Estilos CSS -->
+<link href="/css/main.css" rel="stylesheet"/>
+<link href="/css/dashboard.css" rel="stylesheet"/>
+<link href="/css/components.css" rel="stylesheet"/>
+<!-- Fuentes -->
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet"/>
+<!-- Chart.js para gráficos -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<!-- Bibliotecas adicionales -->
+<script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+<script src="https://cdn.socket.io/4.7.2/socket.io.min.js"></script>
+</head>
+<body class="theme-professional">
+<!-- Loader inicial -->
+<div class="loader-overlay" id="initial-loader">
+<div class="loader-container">
+<div class="kodebaen-logo">
+<div class="logo-icon">🚀</div>
+<div class="logo-text">KODEBAEN</div>
+<div class="logo-version">v2.0.0</div>
+</div>
+<div class="loader-spinner"></div>
+<div class="loader-text">Inicializando sistema revolucionario...</div>
+</div>
+</div>
+<!-- Header principal -->
+<header class="main-header">
+<div class="header-container">
+<!-- Logo y branding -->
+<div class="header-brand">
+<div class="brand-logo">
+<span class="logo-icon">🚀</span>
+<span class="brand-name">KODEBAEN</span>
+<span class="brand-version">v2.0.0</span>
+</div>
+<div class="brand-tagline">Office IDE Revolucionario</div>
+</div>
+<!-- Navegación principal -->
+<nav class="main-nav">
+<ul class="nav-menu">
+<li class="nav-item active">
+<a class="nav-link" href="#dashboard">
+<i class="fas fa-tachometer-alt"></i>
+                            Dashboard
+                        </a>
+</li>
+<li class="nav-item">
+<a class="nav-link" href="#agent">
+<i class="fas fa-robot"></i>
+                            Agente IA
+                        </a>
+</li>
+<li class="nav-item">
+<a class="nav-link" href="#templates">
+<i class="fas fa-file-alt"></i>
+                            Templates
+                        </a>
+</li>
+<li class="nav-item">
+<a class="nav-link" href="#projects">
+<i class="fas fa-project-diagram"></i>
+                            Proyectos
+                        </a>
+</li>
+<li class="nav-item">
+<a class="nav-link" href="#analytics">
+<i class="fas fa-chart-line"></i>
+                            Analytics
+                        </a>
+</li>
+<li class="nav-item">
+<a class="nav-link" href="#collaboration">
+<i class="fas fa-users"></i>
+                            Colaboración
+                        </a>
+</li>
+</ul>
+</nav>
+<!-- Controles del header -->
+<div class="header-controls">
+<!-- Estado de conexión -->
+<div class="connection-status connected" id="connection-status">
+<i class="fas fa-wifi"></i>
+<span>Conectado</span>
+</div>
+<!-- Notificaciones -->
+<div class="notification-bell">
+<button class="btn-icon" onclick="toggleNotifications()">
+<i class="fas fa-bell"></i>
+<span class="notification-badge">3</span>
+</button>
+</div>
+<!-- Perfil de usuario -->
+<div class="user-profile">
+<button class="profile-btn" onclick="toggleUserMenu()">
+<img alt="Usuario" class="profile-avatar" src="/assets/default-avatar.png?expires=1774088157&amp;signature=80319e3c02be981a791892732500cb8dd78ebf38d39ced2f0d535998872cc59d"/>
+<span class="profile-name">Usuario</span>
+<i class="fas fa-chevron-down"></i>
+</button>
+</div>
+<!-- Configuración -->
+<div class="settings-menu">
+<button class="btn-icon" onclick="openSettings()">
+<i class="fas fa-cog"></i>
+</button>
+</div>
+</div>
+</div>
+</header>
+<!-- Contenido principal -->
+<main class="main-content">
+<!-- Sidebar -->
+<aside class="sidebar">
+<div class="sidebar-content">
+<!-- Acciones rápidas -->
+<div class="quick-actions">
+<h3>Acciones Rápidas</h3>
+<div class="action-buttons">
+<button class="action-btn primary" onclick="createNewDocument()">
+<i class="fas fa-plus"></i>
+                            Nuevo Documento
+                        </button>
+<button class="action-btn secondary" onclick="openAgent()">
+<i class="fas fa-robot"></i>
+                            Consultar Agente
+                        </button>
+<button class="action-btn tertiary" onclick="runPrediction()">
+<i class="fas fa-crystal-ball"></i>
+                            Análisis Predictivo
+                        </button>
+</div>
+</div>
+<!-- Templates favoritos -->
+<div class="favorite-templates">
+<h3>Templates Favoritos</h3>
+<div class="template-list">
+<div class="template-item" onclick="useTemplate('business-plan')">
+<i class="fas fa-briefcase"></i>
+<span>Plan de Negocios</span>
+</div>
+<div class="template-item" onclick="useTemplate('financial-analysis')">
+<i class="fas fa-chart-pie"></i>
+<span>Análisis Financiero</span>
+</div>
+<div class="template-item" onclick="useTemplate('kpi-dashboard')">
+<i class="fas fa-tachometer-alt"></i>
+<span>Dashboard KPIs</span>
+</div>
+</div>
+</div>
+<!-- Proyectos recientes -->
+<div class="recent-projects">
+<h3>Proyectos Recientes</h3>
+<div class="project-list">
+<div class="project-item">
+<div class="project-info">
+<div class="project-name">Análisis Q4 2025</div>
+<div class="project-status active">Activo</div>
+</div>
+<div class="project-progress">
+<div class="progress-bar">
+<div class="progress-fill" style="width: 75%"></div>
+</div>
+<span class="progress-text">75%</span>
+</div>
+</div>
+<div class="project-item">
+<div class="project-info">
+<div class="project-name">Dashboard Ejecutivo</div>
+<div class="project-status completed">Completado</div>
+</div>
+<div class="project-progress">
+<div class="progress-bar">
+<div class="progress-fill" style="width: 100%"></div>
+</div>
+<span class="progress-text">100%</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</aside>
+<!-- Área de contenido principal -->
+<section class="content-area">
+<!-- Dashboard principal -->
+<div class="view active" id="dashboard-view">
+<div class="view-header">
+<h1>Dashboard Ejecutivo</h1>
+<div class="view-actions">
+<button class="btn-secondary" onclick="refreshDashboard()">
+<i class="fas fa-sync-alt"></i>
+                            Actualizar
+                        </button>
+<button class="btn-primary" onclick="customizeDashboard()">
+<i class="fas fa-edit"></i>
+                            Personalizar
+                        </button>
+</div>
+</div>
+<!-- Grid de widgets -->
+<div class="dashboard-grid" id="dashboard-grid">
+<!-- Los widgets se cargarán dinámicamente aquí -->
+</div>
+</div>
+<!-- Vista del agente -->
+<div class="view" id="agent-view">
+<div class="view-header">
+<h1>Agente KODEBAEN</h1>
+<div class="agent-status-indicator">
+<span class="status-dot active"></span>
+<span>Agente Activo</span>
+</div>
+</div>
+<div class="agent-interface">
+<div class="agent-chat" id="agent-chat">
+<!-- Mensajes del chat se cargarán aquí -->
+</div>
+<div class="agent-input">
+<div class="input-container">
+<input id="agent-message-input" placeholder="Pregunta al agente KODEBAEN..." type="text"/>
+<button class="send-btn" onclick="sendAgentMessage()">
+<i class="fas fa-paper-plane"></i>
+</button>
+</div>
+<div class="quick-prompts">
+<button class="prompt-btn" onclick="useQuickPrompt('analyze-document')">
+                                Analizar documento
+                            </button>
+<button class="prompt-btn" onclick="useQuickPrompt('create-template')">
+                                Crear template
+                            </button>
+<button class="prompt-btn" onclick="useQuickPrompt('generate-report')">
+                                Generar reporte
+                            </button>
+</div>
+</div>
+</div>
+</div>
+<!-- Otras vistas se cargarán dinámicamente -->
+</section>
+</main>
+<!-- Modales y overlays -->
+<div class="modal-overlay hidden" id="modal-overlay">
+<div class="modal-container">
+<div class="modal-header">
+<h3 id="modal-title">Título del Modal</h3>
+<button class="modal-close" onclick="closeModal()">
+<i class="fas fa-times"></i>
+</button>
+</div>
+<div class="modal-content" id="modal-content">
+<!-- Contenido dinámico -->
+</div>
+<div class="modal-footer" id="modal-footer">
+<!-- Botones dinámicos -->
+</div>
+</div>
+</div>
+<!-- Notificaciones toast -->
+<div class="toast-container" id="toast-container">
+<!-- Notificaciones dinámicas -->
+</div>
+<!-- Scripts principales -->
+<script src="/js/config.js"></script>
+<script src="/js/utils.js"></script>
+<script src="/js/api.js"></script>
+<script src="/js/websocket.js"></script>
+<script src="/js/dashboard.js"></script>
+<script src="/js/agent.js"></script>
+<script src="/js/templates.js"></script>
+<script src="/js/collaboration.js"></script>
+<script src="/js/main.js"></script>
+<!-- Inicialización -->
+<script>
+        // Configuración inicial
+        window.KODEBAEN = {
+            version: '2.0.0',
+            apiUrl: '/api',
+            wsUrl: `ws://${window.location.host}/ws`,
+            features: {
+                agent: true,
+                predictiveEngine: true,
+                collaboration: true,
+                officeIntegration: true
+            }
+        };
+
+        // Inicializar aplicación cuando el DOM esté listo
+        document.addEventListener('DOMContentLoaded', async () => {
+            try {
+                console.log('🚀 Inicializando KODEBAEN Office IDE v2.0.0...');
+                
+                // Mostrar loader
+                showLoader('Cargando sistema revolucionario...');
+                
+                // Inicializar componentes
+                await initializeApp();
+                
+                // Ocultar loader
+                hideLoader();
+                
+                console.log('✅ KODEBAEN Office IDE inicializado correctamente');
+                
+                // Mostrar mensaje de bienvenida
+                showWelcomeMessage();
+                
+            } catch (error) {
+                console.error('❌ Error inicializando aplicación:', error);
+                showErrorMessage('Error inicializando el sistema. Por favor, recarga la página.');
+            }
+        });
+
+        // Funciones de utilidad para el loader
+        function showLoader(message = 'Cargando...') {
+            const loader = document.getElementById('initial-loader');
+            const loaderText = loader.querySelector('.loader-text');
+            loaderText.textContent = message;
+            loader.classList.remove('hidden');
+        }
+
+        function hideLoader() {
+            const loader = document.getElementById('initial-loader');
+            loader.classList.add('hidden');
+            setTimeout(() => {
+                loader.style.display = 'none';
+            }, 500);
+        }
+
+        // Función principal de inicialización
+        async function initializeApp() {
+            // Inicializar API
+            await API.initialize();
+            
+            // Inicializar WebSocket
+            await WebSocketManager.initialize();
+            
+            // Inicializar Dashboard
+            await Dashboard.initialize();
+            
+            // Inicializar Agente
+            await Agent.initialize();
+            
+            // Configurar eventos
+            setupEventListeners();
+            
+            // Cargar datos iniciales
+            await loadInitialData();
+        }
+
+        // Configurar event listeners
+        function setupEventListeners() {
+            // Navegación
+            document.querySelectorAll('.nav-link').forEach(link => {
+                link.addEventListener('click', handleNavigation);
+            });
+            
+            // Teclas de acceso rápido
+            document.addEventListener('keydown', handleKeyboardShortcuts);
+            
+            // Manejo de errores globales
+            window.addEventListener('error', handleGlobalError);
+            window.addEventListener('unhandledrejection', handleUnhandledRejection);
+        }
+
+        // Manejar navegación
+        function handleNavigation(event) {
+            event.preventDefault();
+            const target = event.currentTarget.getAttribute('href').substring(1);
+            showView(target);
+        }
+
+        // Mostrar vista específica
+        function showView(viewName) {
+            // Ocultar todas las vistas
+            document.querySelectorAll('.view').forEach(view => {
+                view.classList.remove('active');
+            });
+            
+            // Mostrar vista seleccionada
+            const targetView = document.getElementById(`${viewName}-view`);
+            if (targetView) {
+                targetView.classList.add('active');
+            }
+            
+            // Actualizar navegación
+            document.querySelectorAll('.nav-item').forEach(item => {
+                item.classList.remove('active');
+            });
+            
+            const activeNavItem = document.querySelector(`[href="#${viewName}"]`).parentElement;
+            if (activeNavItem) {
+                activeNavItem.classList.add('active');
+            }
+        }
+
+        // Cargar datos iniciales
+        async function loadInitialData() {
+            try {
+                // Cargar información del sistema
+                const systemInfo = await API.get('/system/info');
+                console.log('Sistema:', systemInfo);
+                
+                // Cargar estado del agente
+                const agentInfo = await API.get('/agent/info');
+                console.log('Agente:', agentInfo);
+                
+                // Cargar métricas del dashboard
+                const dashboardData = await API.get('/analytics/dashboard-data');
+                Dashboard.updateData(dashboardData);
+                
+            } catch (error) {
+                console.error('Error cargando datos iniciales:', error);
+            }
+        }
+
+        // Mostrar mensaje de bienvenida
+        function showWelcomeMessage() {
+            showToast({
+                type: 'success',
+                title: '¡Bienvenido a KODEBAEN!',
+                message: 'El sistema más revolucionario de productividad empresarial está listo.',
+                duration: 5000
+            });
+        }
+
+        // Manejar errores globales
+        function handleGlobalError(event) {
+            console.error('Error global:', event.error);
+            showToast({
+                type: 'error',
+                title: 'Error del Sistema',
+                message: 'Se ha producido un error inesperado.',
+                duration: 5000
+            });
+        }
+
+        function handleUnhandledRejection(event) {
+            console.error('Promesa rechazada:', event.reason);
+            showToast({
+                type: 'warning',
+                title: 'Advertencia',
+                message: 'Operación no completada correctamente.',
+                duration: 3000
+            });
+        }
+
+        // Atajos de teclado
+        function handleKeyboardShortcuts(event) {
+            if (event.ctrlKey || event.metaKey) {
+                switch (event.key) {
+                    case 'k':
+                        event.preventDefault();
+                        openAgent();
+                        break;
+                    case 'n':
+                        event.preventDefault();
+                        createNewDocument();
+                        break;
+                    case 'r':
+                        event.preventDefault();
+                        refreshDashboard();
+                        break;
+                }
+            }
+        }
+    </script>
+<!-- Estilos inline críticos -->
+<style>
+        /* Estilos críticos para el loader inicial */
+        .loader-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 10000;
+            transition: opacity 0.5s ease;
+        }
+
+        .loader-overlay.hidden {
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .loader-container {
+            text-align: center;
+            color: white;
+        }
+
+        .kodebaen-logo {
+            margin-bottom: 2rem;
+        }
+
+        .logo-icon {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            animation: pulse 2s infinite;
+        }
+
+        .logo-text {
+            font-size: 2.5rem;
+            font-weight: 700;
+            letter-spacing: 2px;
+            margin-bottom: 0.5rem;
+        }
+
+        .logo-version {
+            font-size: 1rem;
+            opacity: 0.8;
+            margin-bottom: 2rem;
+        }
+
+        .loader-spinner {
+            width: 50px;
+            height: 50px;
+            border: 3px solid rgba(255, 255, 255, 0.3);
+            border-top: 3px solid white;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 1rem;
+        }
+
+        .loader-text {
+            font-size: 1.1rem;
+            opacity: 0.9;
+            animation: fadeInOut 2s infinite;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+
+        @keyframes fadeInOut {
+            0%, 100% { opacity: 0.7; }
+            50% { opacity: 1; }
+        }
+
+        /* Estilos base del cuerpo */
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: #f8fafc;
+            color: #1a202c;
+            overflow-x: hidden;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+    </style>
+</body>
+</html>

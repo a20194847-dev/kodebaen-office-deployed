@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+
+<html lang="es">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<meta content="KODEBAEN Office IDE - El sistema más revolucionario de productividad empresarial con IA especializada en soluciones Office" name="description"/>
+<meta content="Office, IDE, Excel, PowerPoint, Word, Automatización, IA, Productividad, Empresarial, KODEBAEN" name="keywords"/>
+<meta content="KODEBAEN Team" name="author"/>
+<!-- Open Graph / Facebook -->
+<meta content="website" property="og:type"/>
+<meta content="https://kodebaen.com/" property="og:url"/>
+<meta content="KODEBAEN Office IDE v2.0.0" property="og:title"/>
+<meta content="El sistema más revolucionario de productividad empresarial con IA especializada" property="og:description"/>
+<meta content="/assets/kodebaen-og-image.png" property="og:image"/>
+<!-- Twitter -->
+<meta content="summary_large_image" property="twitter:card"/>
+<meta content="https://kodebaen.com/" property="twitter:url"/>
+<meta content="KODEBAEN Office IDE v2.0.0" property="twitter:title"/>
+<meta content="El sistema más revolucionario de productividad empresarial con IA especializada" property="twitter:description"/>
+<meta content="/assets/kodebaen-twitter-image.png" property="twitter:image"/>
+<!-- Favicon -->
+<link href="/assets/favicon.svg" rel="icon" type="image/svg+xml"/>
+<link href="/assets/favicon.png" rel="icon" type="image/png"/>
+<link href="/assets/apple-touch-icon.png" rel="apple-touch-icon"/>
+<link href="/manifest.json" rel="manifest"/>
+<!-- Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<!-- Font Awesome -->
+<link crossorigin="anonymous" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" integrity="sha512-iecdLmaskl7CVkqkXNQ/ZH/XLlvWZOJyj7Yy7tcenmpD1ypASozpmT/E0iPtmFIB46ZmdtAc9eNBvH0H/ZpiBw==" referrerpolicy="no-referrer" rel="stylesheet"/>
+<!-- Theme Color -->
+<meta content="#667eea" name="theme-color"/>
+<meta content="#667eea" name="msapplication-TileColor"/>
+<!-- PWA -->
+<meta content="yes" name="mobile-web-app-capable"/>
+<meta content="yes" name="apple-mobile-web-app-capable"/>
+<meta content="default" name="apple-mobile-web-app-status-bar-style"/>
+<meta content="KODEBAEN IDE" name="apple-mobile-web-app-title"/>
+<!-- Security -->
+<meta content="nosniff" http-equiv="X-Content-Type-Options"/>
+<meta content="DENY" http-equiv="X-Frame-Options"/>
+<meta content="1; mode=block" http-equiv="X-XSS-Protection"/>
+<meta content="strict-origin-when-cross-origin" http-equiv="Referrer-Policy"/>
+<title>KODEBAEN Office IDE v2.0.0 - Sistema Revolucionario de Productividad Empresarial</title>
+<!-- Preload critical resources -->
+<link as="script" href="/src/main.js" rel="preload"/>
+<link as="style" href="/src/assets/css/main.css" rel="preload"/>
+<!-- Critical CSS inline -->
+<style>
+    /* Critical CSS para evitar FOUC */
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: #f8fafc;
+      color: #1e293b;
+      line-height: 1.6;
+    }
+    
+    #app {
+      min-height: 100vh;
+    }
+    
+    .app-loading {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 9999;
+      color: white;
+    }
+    
+    .loading-container {
+      text-align: center;
+      animation: fadeIn 0.5s ease-out;
+    }
+    
+    .loading-logo {
+      font-size: 4rem;
+      margin-bottom: 1rem;
+      animation: pulse 2s infinite;
+    }
+    
+    .loading-title {
+      font-size: 2.5rem;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+      letter-spacing: 2px;
+    }
+    
+    .loading-subtitle {
+      font-size: 1.2rem;
+      opacity: 0.9;
+      margin-bottom: 2rem;
+    }
+    
+    .loading-spinner {
+      width: 50px;
+      height: 50px;
+      border: 3px solid rgba(255, 255, 255, 0.3);
+      border-top: 3px solid white;
+      border-radius: 50%;
+      animation: spin 1s linear infinite;
+      margin: 0 auto 1rem;
+    }
+    
+    .loading-text {
+      font-size: 1.1rem;
+      opacity: 0.9;
+      animation: fadeInOut 2s infinite;
+    }
+    
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+    
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.1); }
+    }
+    
+    @keyframes spin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    
+    @keyframes fadeInOut {
+      0%, 100% { opacity: 0.7; }
+      50% { opacity: 1; }
+    }
+    
+    /* Hide loading when app is ready */
+    .app-ready .app-loading {
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.5s ease-out;
+    }
+  </style>
+</head>
+<body>
+<!-- App Container -->
+<div id="app">
+<!-- Loading Screen -->
+<div class="app-loading">
+<div class="loading-container">
+<div class="loading-logo">🚀</div>
+<div class="loading-title">KODEBAEN</div>
+<div class="loading-subtitle">Office IDE v2.0.0</div>
+<div class="loading-spinner"></div>
+<div class="loading-text">Inicializando sistema revolucionario...</div>
+</div>
+</div>
+</div>
+<!-- Service Worker Registration -->
+<script>
+    // Register service worker for PWA functionality
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('/sw.js')
+          .then(registration => {
+            console.log('✅ Service Worker registrado:', registration.scope);
+          })
+          .catch(error => {
+            console.error('❌ Error registrando Service Worker:', error);
+          });
+      });
+    }
+
+    // Performance monitoring
+    window.addEventListener('load', () => {
+      if ('performance' in window) {
+        const perfData = performance.getEntriesByType('navigation')[0];
+        console.log('📊 Performance Metrics:', {
+          domContentLoaded: perfData.domContentLoadedEventEnd - perfData.domContentLoadedEventStart,
+          loadComplete: perfData.loadEventEnd - perfData.loadEventStart,
+          totalTime: perfData.loadEventEnd - perfData.fetchStart
+        });
+      }
+    });
+
+    // Error handling
+    window.addEventListener('error', (event) => {
+      console.error('❌ Error global:', event.error);
+      // En producción, enviar a servicio de monitoreo
+    });
+
+    window.addEventListener('unhandledrejection', (event) => {
+      console.error('❌ Promise rechazada:', event.reason);
+      // En producción, enviar a servicio de monitoreo
+    });
+
+    // Theme detection
+    const prefersDark = window.matchMedia('(prefers-color-scheme: dark)');
+    const savedTheme = localStorage.getItem('kodebaen-theme');
+    
+    if (savedTheme) {
+      document.documentElement.setAttribute('data-theme', savedTheme);
+    } else if (prefersDark.matches) {
+      document.documentElement.setAttribute('data-theme', 'dark');
+    }
+
+    // Listen for theme changes
+    prefersDark.addEventListener('change', (e) => {
+      if (!localStorage.getItem('kodebaen-theme')) {
+        document.documentElement.setAttribute('data-theme', e.matches ? 'dark' : 'light');
+      }
+    });
+
+    // App initialization tracking
+    window.KODEBAEN_INIT_TIME = Date.now();
+    
+    // Global configuration
+    window.KODEBAEN_CONFIG = {
+      version: '2.0.0',
+      buildTime: '2024-12-19',
+      environment: 'production',
+      apiUrl: window.location.hostname === 'localhost' ? 'http://localhost:5000' : 'https://api.kodebaen.com',
+      wsUrl: window.location.hostname === 'localhost' ? 'ws://localhost:5000' : 'wss://api.kodebaen.com',
+      features: {
+        officeIntegration: true,
+        predictiveEngine: true,
+        realTimeCollaboration: true,
+        advancedAnalytics: true
+      }
+    };
+
+    // Loading messages rotation
+    const loadingMessages = [
+      'Inicializando sistema revolucionario...',
+      'Cargando agente KODEBAEN...',
+      'Preparando herramientas Office...',
+      'Configurando IA predictiva...',
+      'Estableciendo conexiones...',
+      'Optimizando rendimiento...',
+      'Finalizando configuración...'
+    ];
+
+    let messageIndex = 0;
+    const loadingTextElement = document.querySelector('.loading-text');
+    
+    const rotateMessages = setInterval(() => {
+      if (loadingTextElement) {
+        messageIndex = (messageIndex + 1) % loadingMessages.length;
+        loadingTextElement.textContent = loadingMessages[messageIndex];
+      }
+    }, 2000);
+
+    // Clean up interval when app loads
+    window.addEventListener('load', () => {
+      setTimeout(() => {
+        clearInterval(rotateMessages);
+      }, 1000);
+    });
+
+    // Keyboard shortcuts
+    document.addEventListener('keydown', (event) => {
+      // Ctrl/Cmd + K - Command palette (will be handled by Vue app)
+      if ((event.ctrlKey || event.metaKey) && event.key === 'k') {
+        event.preventDefault();
+        // Vue app will handle this
+      }
+      
+      // Ctrl/Cmd + / - Help
+      if ((event.ctrlKey || event.metaKey) && event.key === '/') {
+        event.preventDefault();
+        // Vue app will handle this
+      }
+    });
+
+    // Analytics (placeholder for production)
+    window.trackEvent = function(eventName, properties = {}) {
+      console.log('📈 Event:', eventName, properties);
+      // En producción, enviar a Google Analytics, Mixpanel, etc.
+    };
+
+    // Feature flags
+    window.isFeatureEnabled = function(featureName) {
+      return window.KODEBAEN_CONFIG.features[featureName] || false;
+    };
+
+    // Console branding
+    console.log(
+      '%c🚀 KODEBAEN Office IDE v2.0.0',
+      'color: #667eea; font-size: 24px; font-weight: bold; text-shadow: 2px 2px 4px rgba(0,0,0,0.3);'
+    );
+    console.log(
+      '%cSistema Revolucionario de Productividad Empresarial',
+      'color: #764ba2; font-size: 14px; font-weight: 500;'
+    );
+    console.log(
+      '%c¡Preparado para cambiar el mundo!',
+      'color: #43e97b; font-size: 12px; font-weight: 600;'
+    );
+  </script>
+<!-- Main Application Script -->
+<script src="/src/main.js" type="module"></script>
+<!-- Fallback for browsers without module support -->
+<script nomodule="">
+    document.body.innerHTML = `
+      <div style="
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 100vh;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        font-family: Arial, sans-serif;
+        text-align: center;
+        padding: 2rem;
+      ">
+        <div>
+          <h1 style="font-size: 2rem; margin-bottom: 1rem;">🚀 KODEBAEN Office IDE</h1>
+          <p style="font-size: 1.2rem; margin-bottom: 2rem;">
+            Tu navegador no es compatible con esta aplicación.
+          </p>
+          <p style="font-size: 1rem; opacity: 0.9;">
+            Por favor, actualiza a una versión más reciente de Chrome, Firefox, Safari o Edge.
+          </p>
+        </div>
+      </div>
+    `;
+  </script>
+</body>
+</html>

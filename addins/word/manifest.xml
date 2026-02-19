@@ -1,0 +1,236 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<OfficeApp xmlns="http://schemas.microsoft.com/office/appforoffice/1.1" 
+           xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" 
+           xmlns:bt="http://schemas.microsoft.com/office/officeappbasictypes/1.0" 
+           xmlns:ov="http://schemas.microsoft.com/office/taskpaneappversionoverrides" 
+           xsi:type="TaskPaneApp">
+
+  <!-- KODEBAEN Office Add-in para Word -->
+  <Id>12345678-1234-1234-1234-123456789012</Id>
+  <Version>2.0.0</Version>
+  <ProviderName>KODEBAEN Team</ProviderName>
+  <DefaultLocale>es-ES</DefaultLocale>
+  
+  <DisplayName DefaultValue="KODEBAEN Assistant" />
+  <Description DefaultValue="Agente inteligente KODEBAEN integrado en Word para máxima productividad empresarial" />
+  <IconUrl DefaultValue="https://localhost:8080/assets/kodebaen-icon-32.png" />
+  <HighResolutionIconUrl DefaultValue="https://localhost:8080/assets/kodebaen-icon-64.png" />
+  <SupportUrl DefaultValue="https://kodebaen.com/support" />
+  
+  <AppDomains>
+    <AppDomain>https://localhost:8080</AppDomain>
+  </AppDomains>
+  
+  <Hosts>
+    <Host Name="Document" />
+  </Hosts>
+  
+  <Requirements>
+    <Sets>
+      <Set Name="WordApi" MinVersion="1.3" />
+    </Sets>
+  </Requirements>
+  
+  <DefaultSettings>
+    <SourceLocation DefaultValue="https://localhost:8080/addins/word/taskpane.html" />
+  </DefaultSettings>
+  
+  <Permissions>ReadWriteDocument</Permissions>
+  
+  <VersionOverrides xmlns="http://schemas.microsoft.com/office/taskpaneappversionoverrides" xsi:type="VersionOverridesV1_0">
+    <Hosts>
+      <Host xsi:type="Document">
+        <DesktopFormFactor>
+          <GetStarted>
+            <Title resid="GetStarted.Title"/>
+            <Description resid="GetStarted.Description"/>
+            <LearnMoreUrl resid="GetStarted.LearnMoreUrl"/>
+          </GetStarted>
+          
+          <FunctionFile resid="Commands.Url" />
+          
+          <ExtensionPoint xsi:type="PrimaryCommandSurface">
+            <OfficeTab id="TabHome">
+              <Group id="KODEBAEN.Group1">
+                <Label resid="CommandsGroup.Label" />
+                <Icon>
+                  <bt:Image size="16" resid="Icon.16x16" />
+                  <bt:Image size="32" resid="Icon.32x32" />
+                  <bt:Image size="80" resid="Icon.80x80" />
+                </Icon>
+                
+                <!-- Botón principal del agente -->
+                <Control xsi:type="Button" id="KODEBAEN.TaskpaneButton">
+                  <Label resid="TaskpaneButton.Label" />
+                  <Supertip>
+                    <Title resid="TaskpaneButton.Label" />
+                    <Description resid="TaskpaneButton.Tooltip" />
+                  </Supertip>
+                  <Icon>
+                    <bt:Image size="16" resid="Icon.16x16" />
+                    <bt:Image size="32" resid="Icon.32x32" />
+                    <bt:Image size="80" resid="Icon.80x80" />
+                  </Icon>
+                  <Action xsi:type="ShowTaskpane">
+                    <TaskpaneId>ButtonId1</TaskpaneId>
+                    <SourceLocation resid="Taskpane.Url" />
+                  </Action>
+                </Control>
+                
+                <!-- Análisis rápido -->
+                <Control xsi:type="Button" id="KODEBAEN.AnalyzeButton">
+                  <Label resid="AnalyzeButton.Label" />
+                  <Supertip>
+                    <Title resid="AnalyzeButton.Label" />
+                    <Description resid="AnalyzeButton.Tooltip" />
+                  </Supertip>
+                  <Icon>
+                    <bt:Image size="16" resid="Analyze.16x16" />
+                    <bt:Image size="32" resid="Analyze.32x32" />
+                    <bt:Image size="80" resid="Analyze.80x80" />
+                  </Icon>
+                  <Action xsi:type="ExecuteFunction">
+                    <FunctionName>analyzeDocument</FunctionName>
+                  </Action>
+                </Control>
+                
+                <!-- Generar contenido -->
+                <Control xsi:type="Button" id="KODEBAEN.GenerateButton">
+                  <Label resid="GenerateButton.Label" />
+                  <Supertip>
+                    <Title resid="GenerateButton.Label" />
+                    <Description resid="GenerateButton.Tooltip" />
+                  </Supertip>
+                  <Icon>
+                    <bt:Image size="16" resid="Generate.16x16" />
+                    <bt:Image size="32" resid="Generate.32x32" />
+                    <bt:Image size="80" resid="Generate.80x80" />
+                  </Icon>
+                  <Action xsi:type="ExecuteFunction">
+                    <FunctionName>generateContent</FunctionName>
+                  </Action>
+                </Control>
+                
+                <!-- Templates -->
+                <Control xsi:type="Menu" id="KODEBAEN.TemplatesMenu">
+                  <Label resid="TemplatesMenu.Label" />
+                  <Supertip>
+                    <Title resid="TemplatesMenu.Label" />
+                    <Description resid="TemplatesMenu.Tooltip" />
+                  </Supertip>
+                  <Icon>
+                    <bt:Image size="16" resid="Templates.16x16" />
+                    <bt:Image size="32" resid="Templates.32x32" />
+                    <bt:Image size="80" resid="Templates.80x80" />
+                  </Icon>
+                  <Items>
+                    <Item id="KODEBAEN.BusinessPlan">
+                      <Label resid="BusinessPlan.Label" />
+                      <Supertip>
+                        <Title resid="BusinessPlan.Label" />
+                        <Description resid="BusinessPlan.Tooltip" />
+                      </Supertip>
+                      <Icon>
+                        <bt:Image size="16" resid="BusinessPlan.16x16" />
+                        <bt:Image size="32" resid="BusinessPlan.32x32" />
+                        <bt:Image size="80" resid="BusinessPlan.80x80" />
+                      </Icon>
+                      <Action xsi:type="ExecuteFunction">
+                        <FunctionName>insertBusinessPlan</FunctionName>
+                      </Action>
+                    </Item>
+                    <Item id="KODEBAEN.FinancialReport">
+                      <Label resid="FinancialReport.Label" />
+                      <Supertip>
+                        <Title resid="FinancialReport.Label" />
+                        <Description resid="FinancialReport.Tooltip" />
+                      </Supertip>
+                      <Icon>
+                        <bt:Image size="16" resid="FinancialReport.16x16" />
+                        <bt:Image size="32" resid="FinancialReport.32x32" />
+                        <bt:Image size="80" resid="FinancialReport.80x80" />
+                      </Icon>
+                      <Action xsi:type="ExecuteFunction">
+                        <FunctionName>insertFinancialReport</FunctionName>
+                      </Action>
+                    </Item>
+                    <Item id="KODEBAEN.ExecutiveSummary">
+                      <Label resid="ExecutiveSummary.Label" />
+                      <Supertip>
+                        <Title resid="ExecutiveSummary.Label" />
+                        <Description resid="ExecutiveSummary.Tooltip" />
+                      </Supertip>
+                      <Icon>
+                        <bt:Image size="16" resid="ExecutiveSummary.16x16" />
+                        <bt:Image size="32" resid="ExecutiveSummary.32x32" />
+                        <bt:Image size="80" resid="ExecutiveSummary.80x80" />
+                      </Icon>
+                      <Action xsi:type="ExecuteFunction">
+                        <FunctionName>insertExecutiveSummary</FunctionName>
+                      </Action>
+                    </Item>
+                  </Items>
+                </Control>
+              </Group>
+            </OfficeTab>
+          </ExtensionPoint>
+        </DesktopFormFactor>
+      </Host>
+    </Hosts>
+    
+    <Resources>
+      <bt:Images>
+        <bt:Image id="Icon.16x16" DefaultValue="https://localhost:8080/assets/kodebaen-icon-16.png" />
+        <bt:Image id="Icon.32x32" DefaultValue="https://localhost:8080/assets/kodebaen-icon-32.png" />
+        <bt:Image id="Icon.80x80" DefaultValue="https://localhost:8080/assets/kodebaen-icon-80.png" />
+        <bt:Image id="Analyze.16x16" DefaultValue="https://localhost:8080/assets/analyze-16.png" />
+        <bt:Image id="Analyze.32x32" DefaultValue="https://localhost:8080/assets/analyze-32.png" />
+        <bt:Image id="Analyze.80x80" DefaultValue="https://localhost:8080/assets/analyze-80.png" />
+        <bt:Image id="Generate.16x16" DefaultValue="https://localhost:8080/assets/generate-16.png" />
+        <bt:Image id="Generate.32x32" DefaultValue="https://localhost:8080/assets/generate-32.png" />
+        <bt:Image id="Generate.80x80" DefaultValue="https://localhost:8080/assets/generate-80.png" />
+        <bt:Image id="Templates.16x16" DefaultValue="https://localhost:8080/assets/templates-16.png" />
+        <bt:Image id="Templates.32x32" DefaultValue="https://localhost:8080/assets/templates-32.png" />
+        <bt:Image id="Templates.80x80" DefaultValue="https://localhost:8080/assets/templates-80.png" />
+        <bt:Image id="BusinessPlan.16x16" DefaultValue="https://localhost:8080/assets/business-16.png" />
+        <bt:Image id="BusinessPlan.32x32" DefaultValue="https://localhost:8080/assets/business-32.png" />
+        <bt:Image id="BusinessPlan.80x80" DefaultValue="https://localhost:8080/assets/business-80.png" />
+        <bt:Image id="FinancialReport.16x16" DefaultValue="https://localhost:8080/assets/financial-16.png" />
+        <bt:Image id="FinancialReport.32x32" DefaultValue="https://localhost:8080/assets/financial-32.png" />
+        <bt:Image id="FinancialReport.80x80" DefaultValue="https://localhost:8080/assets/financial-80.png" />
+        <bt:Image id="ExecutiveSummary.16x16" DefaultValue="https://localhost:8080/assets/executive-16.png" />
+        <bt:Image id="ExecutiveSummary.32x32" DefaultValue="https://localhost:8080/assets/executive-32.png" />
+        <bt:Image id="ExecutiveSummary.80x80" DefaultValue="https://localhost:8080/assets/executive-80.png" />
+      </bt:Images>
+      
+      <bt:Urls>
+        <bt:Url id="GetStarted.LearnMoreUrl" DefaultValue="https://kodebaen.com/docs" />
+        <bt:Url id="Commands.Url" DefaultValue="https://localhost:8080/addins/word/commands.html" />
+        <bt:Url id="Taskpane.Url" DefaultValue="https://localhost:8080/addins/word/taskpane.html" />
+      </bt:Urls>
+      
+      <bt:ShortStrings>
+        <bt:String id="GetStarted.Title" DefaultValue="¡Comienza con KODEBAEN!" />
+        <bt:String id="CommandsGroup.Label" DefaultValue="KODEBAEN" />
+        <bt:String id="TaskpaneButton.Label" DefaultValue="Agente KODEBAEN" />
+        <bt:String id="AnalyzeButton.Label" DefaultValue="Analizar" />
+        <bt:String id="GenerateButton.Label" DefaultValue="Generar" />
+        <bt:String id="TemplatesMenu.Label" DefaultValue="Templates" />
+        <bt:String id="BusinessPlan.Label" DefaultValue="Plan de Negocios" />
+        <bt:String id="FinancialReport.Label" DefaultValue="Reporte Financiero" />
+        <bt:String id="ExecutiveSummary.Label" DefaultValue="Resumen Ejecutivo" />
+      </bt:ShortStrings>
+      
+      <bt:LongStrings>
+        <bt:String id="GetStarted.Description" DefaultValue="Tu agente inteligente KODEBAEN está listo para revolucionar tu productividad en Word." />
+        <bt:String id="TaskpaneButton.Tooltip" DefaultValue="Abre el panel del Agente KODEBAEN para acceso completo a todas las funciones de IA." />
+        <bt:String id="AnalyzeButton.Tooltip" DefaultValue="Analiza el documento actual con IA avanzada para obtener insights y recomendaciones." />
+        <bt:String id="GenerateButton.Tooltip" DefaultValue="Genera contenido inteligente basado en el contexto del documento." />
+        <bt:String id="TemplatesMenu.Tooltip" DefaultValue="Accede a la biblioteca completa de templates empresariales de KODEBAEN." />
+        <bt:String id="BusinessPlan.Tooltip" DefaultValue="Inserta un template completo de plan de negocios con secciones predefinidas." />
+        <bt:String id="FinancialReport.Tooltip" DefaultValue="Crea un reporte financiero profesional con análisis automático." />
+        <bt:String id="ExecutiveSummary.Tooltip" DefaultValue="Genera un resumen ejecutivo basado en el contenido del documento." />
+      </bt:LongStrings>
+    </Resources>
+  </VersionOverrides>
+</OfficeApp>
