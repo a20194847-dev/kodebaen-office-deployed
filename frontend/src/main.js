@@ -8,6 +8,7 @@
 import { createApp } from 'vue'
 import { createRouter, createWebHistory } from 'vue-router'
 import { createPinia } from 'pinia'
+import { injectSpeedInsights } from '@vercel/speed-insights'
 import App from './App.vue'
 
 // Importar componentes principales
@@ -76,6 +77,9 @@ app.config.errorHandler = (err, instance, info) => {
 
 // Inicializar aplicación
 app.mount('#app')
+
+// Inject Vercel Speed Insights
+injectSpeedInsights()
 
 // Configurar eventos globales
 window.addEventListener('beforeunload', () => {
